@@ -1,1 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloom ❤️</title>
 
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    min-height:100vh;
+    padding:20px;
+}
+
+.container{
+    max-width:500px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    margin-bottom:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+h1,h2{
+    text-align:center;
+}
+
+.progress{
+    width:100%;
+    background:#eee;
+    border-radius:20px;
+    overflow:hidden;
+    height:20px;
+}
+
+.progress-bar{
+    height:100%;
+    width:0%;
+    background:#ff6b81;
+    transition:0.3s;
+}
+
+.task{
+    margin:10px 0;
+    font-size:18px;
+}
+
+button{
+    background:#ff6b81;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.mood-btn{
+    font-size:25px;
+    margin:5px;
+}
+
+.reward{
+    padding:10px;
+    border-radius:10px;
+    background:#fff0f3;
+    margin-top:10px;
+}
+
+.quote{
+    text-align:center;
+    font-style:italic;
+    color:#555;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+<h1>🌸 Bloom ❤️</h1>
+<p class="quote">Small habits. Big changes.</p>
+</div>
+
+<div class="card">
+<h2>⭐ Points: <span id="points">0</span></h2>
+
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<p style="text-align:center;">
+Progress: <span id="progressText">0%</span>
+</p>
+</div>
+
+<div class="card">
+<h2>✅ Today's Tasks</h2>
+
+<div class="task">
+<input type="checkbox" class="taskCheck">
+💧 Drink Water
+</div>
+
+<div class="task">
+<input type="checkbox" class="taskCheck">
+🍎 Eat Breakfast
+</div>
+
+<div class="task">
+<input type="checkbox" class="taskCheck">
+🧘 5 Min Meditation
+</div>
+
+<div class="task">
+<input type="checkbox" class="taskCheck">
+📵 Reduce Phone Usage
+</div>
+
+<div class="task">
+<input type="checkbox" class="taskCheck">
+😴 Sleep Before 11 PM
+</div>
+</div>
+
+<div class="card">
+<h2>😊 Mood Tracker</h2>
+
+<button class="mood-btn" onclick="setMood('Happy 😊')">😊</button>
+<button class="mood-btn" onclick="setMood('Normal 😌')">😌</button>
+<button class="mood-btn" onclick="setMood('Sad 😔')">😔</button>
+<button class="mood-btn" onclick="setMood('Stressed 😩')">😩</button>
+
+<p id="moodResult"></p>
+</div>
+
+<div class="card">
+<h2>🎁 Rewards</h2>
+
+<div class="reward">50 Points = 🌹 Rose</div>
+<div class="reward">100 Points = 💌 Love Letter</div>
+<div class="reward">200 Points = 🍫 Chocolate Date</div>
+<div class="reward">500 Points = 🎁 Surprise Gift</div>
+
+<p id="rewardMessage"></p>
+</div>
+
+<div class="card">
+<h2>❤️ Message</h2>
+<p id="loveMessage">
+I'm proud of you. Every small step matters. 🌸
+</p>
+</div>
+
+</div>
+
+<script>
+
+const tasks = document.querySelectorAll(".taskCheck");
+const pointsText = document.getElementById("points");
+const progressBar = document.getElementById("progressBar");
+const progressText = document.getElementById("progressText");
+const rewardMessage = document.getElementById("rewardMessage");
+
+tasks.forEach(task=>{
+    task.addEventListener("change",updateProgress);
+});
+
+function updateProgress(){
+
+    let completed = 0;
+
+    tasks.forEach(task=>{
+        if(task.checked){
+            completed++;
+        }
+    });
+
+    let percent = (completed/tasks.length)*100;
+    let points = completed*10;
+
+    progressBar.style.width = percent + "%";
+    progressText.innerText = Math.round(percent)+"%";
+    pointsText.innerText = points;
+
+    if(points >= 500){
+        rewardMessage.innerHTML="🎁 Surprise Gift Unlocked!";
+    }
+    else if(points >= 200){
+        rewardMessage.innerHTML="🍫 Chocolate Date Unlocked!";
+    }
+    else if(points >= 100){
+        rewardMessage.innerHTML="💌 Love Letter Unlocked!";
+    }
+    else if(points >= 50){
+        rewardMessage.innerHTML="🌹 Rose Unlocked!";
+    }
+    else{
+        rewardMessage.innerHTML="";
+    }
+}
+
+function setMood(mood){
+
+    let msg = "";
+
+    if(mood.includes("Happy")){
+        msg="Keep smiling ❤️";
+    }
+    else if(mood.includes("Normal")){
+        msg="Today is a good day to grow 🌱";
+    }
+    else if(mood.includes("Sad")){
+        msg="You are stronger than you think 💖";
+    }
+    else{
+        msg="Take 5 deep breaths. Everything will be okay 🌿";
+    }
+
+    document.getElementById("moodResult").innerHTML =
+    "<b>"+mood+"</b><br>"+msg;
+}
+
+</script>
+
+</body>
+</html>
