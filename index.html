@@ -232,3 +232,74 @@ function setMood(mood){
 
 </body>
 </html>
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:20px;
+    animation:float 6s linear infinite;
+    opacity:.7;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-110vh);
+    }
+}
+<div class="card">
+<h2>💧 Water Tracker</h2>
+
+<p>Water: <span id="waterAmount">0</span> ml</p>
+
+<button onclick="addWater(250)">+250 ml</button>
+<button onclick="addWater(500)">+500 ml</button>
+
+<div class="progress">
+<div class="progress-bar" id="waterBar"></div>
+</div>
+
+</div>
+<p style="text-align:center">
+🔥 Streak:
+<span id="streak">1</span> Days
+</p>
+let water = Number(localStorage.getItem("water")) || 0;
+
+function addWater(amount){
+
+    water += amount;
+
+    if(water > 2000){
+        water = 2000;
+    }
+
+    localStorage.setItem("water",water);
+
+    document.getElementById("waterAmount").innerText = water;
+
+    document.getElementById("waterBar").style.width =
+    (water/2000)*100 + "%";
+}
+
+document.getElementById("waterAmount").innerText = water;
+
+document.getElementById("waterBar").style.width =
+(water/2000)*100 + "%";
+
+for(let i=0;i<12;i++){
+
+    const heart=document.createElement("div");
+
+    heart.innerHTML="❤️";
+
+    heart.className="heart";
+
+    heart.style.left=Math.random()*100+"%";
+
+    heart.style.animationDelay=
+    Math.random()*5+"s";
+
+    document.body.appendChild(heart);
+}
